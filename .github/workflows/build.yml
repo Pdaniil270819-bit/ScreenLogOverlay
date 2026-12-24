@@ -17,7 +17,10 @@ jobs:
         with:
           gradle-version: '8.4'
       - name: Fix Manifest URI
-        run: sed -i 's|http://android.com"|http://android.com"|g' app/src/main/AndroidManifest.xml
+        env:
+          P1: "http://schemas."
+          P2: "https://android.com"
+        run: sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"${P1}${P2}\"|g" app/src/main/AndroidManifest.xml
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
